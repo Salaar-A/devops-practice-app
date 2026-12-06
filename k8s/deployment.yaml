@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: run-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: run-app
+  template:
+    metadata:
+      labels:
+        app: run-app
+    spec:
+      containers:
+        - name: run-app
+          image: allagaddamanikanteswara/run-app:v1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: run-app-pvc
