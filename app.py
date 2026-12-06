@@ -10,6 +10,6 @@ def home():
     count = int(open(FILE).read()) if os.path.exists(FILE) else 0
     count += 1
     open(FILE, "w").write(str(count))
-    return f"Hello from Kubernetes! Visits: {count} (pod: {os.environ.get('HOSTNAME')})\n"
+    return f"Hello from Jenkins! Pipelines Visits: {count} (pod: {os.environ.get('HOSTNAME')})\n"
 
 app.run(host="0.0.0.0", port=5000)
