@@ -16,6 +16,11 @@ spec:
         - name: run-app
           image: allagaddamanikanteswara/run-app:v1
           imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: run-app-config
+            - secretRef:
+                name: run-app-secret
           ports:
             - containerPort: 5000
           volumeMounts:
