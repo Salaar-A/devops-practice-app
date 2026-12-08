@@ -3,4 +3,4 @@ kind: ConfigMap
 metadata:
   name: run-app-config
 data:
-  GREETING: "Hello from ConfigMap!"
+  GREETING: "Hello from DEV environment!"
