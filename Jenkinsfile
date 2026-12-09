@@ -28,6 +28,9 @@ pipeline {
         sh 'kubectl apply -f k8s/'
         sh 'kubectl set image deployment/run-app run-app=$IMAGE:$BUILD_NUMBER'
         sh 'kubectl rollout status deployment/run-app'
+	sh 'kubectl apply -f k8s-dev/'
+	sh 'kubectl set image deployment/run-app run-app=$IMAGE:$BUILD_NUMBER'
+	sh 'kubectl rollout status deployment/run-app'
       }
     }
   }
