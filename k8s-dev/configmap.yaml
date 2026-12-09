@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: run-app-config
+  namespace: dev
+data:
+  GREETING: "Hello from DEV namespace!"
