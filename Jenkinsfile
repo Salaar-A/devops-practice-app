@@ -25,12 +25,15 @@ pipeline {
 
     stage('Deploy') {
       steps {
+	//Default Env
         sh 'kubectl apply -f k8s/'
         sh 'kubectl set image deployment/run-app run-app=$IMAGE:$BUILD_NUMBER'
         sh 'kubectl rollout status deployment/run-app'
+
+	//Dev env
 	sh 'kubectl apply -f k8s-dev/'
-	sh 'kubectl set image deployment/run-app run-app=$IMAGE:$BUILD_NUMBER'
-	sh 'kubectl rollout status deployment/run-app'
+	sh 'kubectl set image deployment/run-app run-app=$IMAGE:$BUILD_NUMBER -n dev'
+	sh 'kubectl rollout status deployment/run-app -n dev'
       }
     }
   }
