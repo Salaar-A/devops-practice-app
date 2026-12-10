@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: run-app
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: run-app.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: run-app
+                port:
+                  number: 5000
