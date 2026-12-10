@@ -3,10 +3,9 @@ kind: Service
 metadata:
   name: run-app
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: run-app
   ports:
     - port: 5000
       targetPort: 5000
-      nodePort: 30080

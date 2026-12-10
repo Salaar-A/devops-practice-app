@@ -4,10 +4,9 @@ metadata:
   name: run-app
   namespace: dev
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: run-app
   ports:
     - port: 5000
       targetPort: 5000
-      nodePort: 30081
